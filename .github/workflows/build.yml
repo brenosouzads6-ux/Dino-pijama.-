@@ -39,14 +39,14 @@ jobs:
 
       - name: Verificar APK gerado
         run: |
-          find proj -name "*.apk"
+          find proj -name "*.zip"
           cp proj/app/build/outputs/apk/debug/app-debug.apk DinoPijama-atualizado.apk
 
       - name: Disponibilizar APK (artefato deste workflow)
         uses: actions/upload-artifact@v4
         with:
-          name: dino-pijama-apk
-          path: DinoPijama-atualizado.apk
+          name: DinoPijamaAndroid-Projeto (1).zip
+          path: DinoPijamaAndroid-Projeto (1).zip
 
       # Faz commit do APK atualizado na raiz do repositório. Isso dispara
       # automaticamente o workflow "Publicar APK atualizado" (apk.yml),
@@ -55,5 +55,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add DinoPijama-atualizado.apk
+          git add DinoPijamaAndroid-Projeto (1).zip
           git diff --cached --quiet && echo "Nada novo para commitar" || (git commit -m "Atualiza APK gerado automaticamente" && git push)
